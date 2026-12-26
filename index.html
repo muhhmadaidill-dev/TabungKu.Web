@@ -1,52 +1,101 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TabungKu, pencatat tabungan untuk Android</title>
+<meta name="description" content="Aplikasi Android pencatat tabungan offline. Unduh APK TabungKu.">
+<meta name="theme-color" content="#042f2e">
 <link rel="icon" href="logo-TabungKu.png">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font:400 16px/1.7 Poppins,system-ui,sans-serif;background:#032d2c;color:#eefaf5}
-header{text-align:center;padding:48px 24px 0;background:radial-gradient(circle at 75% 45%,#566b30 0,transparent 45%),linear-gradient(#032d2c,#0b6b5a)}
-.logo{width:72px;border-radius:18px}
-h1{font-size:clamp(2.4rem,10vw,4.5rem);line-height:1.15;margin:20px auto 12px;max-width:14ch;letter-spacing:-.02em}
-header p{color:#c4ddd6;margin-bottom:28px}
-.btn{display:inline-block;background:#fbc024;color:#032d2c;font-weight:700;padding:15px 34px;border-radius:99px;text-decoration:none}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero{height:440px;overflow:hidden;margin-top:40px}
-.phone{width:min(280px,78vw);border-radius:34px;border:7px solid #08201f;box-shadow:0 30px 60px #0007}
-main{max-width:900px;margin:auto;padding:0 24px}
-video{width:100%;border-radius:20px;margin-top:64px;display:block}
-.row{display:flex;flex-direction:column;align-items:center;gap:28px;padding-top:80px;text-align:center}
-h2{font-size:1.7rem;line-height:1.3;margin-bottom:10px}
-.row p{color:#a9c9c1;max-width:36ch;margin:auto}
-@media(min-width:720px){.row{flex-direction:row;justify-content:space-between;text-align:left}.row p{margin:0}.row:nth-of-type(even){flex-direction:row-reverse}}
-footer{text-align:center;padding:80px 24px 48px;color:#a9c9c1}
-footer .btn{margin-bottom:20px}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:radial-gradient(circle at 80% 12%,#5a6c2e66,transparent 34%),radial-gradient(circle at 10% 45%,#12815f88,transparent 38%),linear-gradient(#032d2c,#0a5c4f 45%,#0e7670);padding-bottom:90px}
-header{background:none}
-.row,video{background:#ffffff14;border:1px solid #ffffff38;border-radius:32px;backdrop-filter:blur(16px)}
-.row{margin-top:28px;padding:32px 22px}
-video{padding:8px}
-.row p,footer{color:#d3e8e2}
-nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;width:min(440px,calc(100% - 24px));padding:6px;background:#0f4a43cc;border:1px solid #ffffff55;border-radius:99px;backdrop-filter:blur(18px)}
-nav a{flex:1;text-align:center;padding:9px 0;border-radius:99px;color:#e3f1ed;text-decoration:none;font-size:14px;font-weight:600}
-nav a:hover,nav a:focus-visible{background:#ffffff26;color:#fbe9a8;outline:1px solid #fbc024}
-@media(min-width:720px){.row{padding:48px}}
+body{font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f2fbf7;background:#042f2e;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(#042f2e,#065f46 60%,#0f766e)}
+.bg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.bg i:first-child{background:radial-gradient(closest-side,#fbbf2450,#fbbf2400);top:-40vmax;right:-45vmax}
+.bg i:last-child{background:radial-gradient(closest-side,#34d39948,#34d39900);bottom:-40vmax;left:-45vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate3d(-6vmax,8vmax,0) scale(1.12)}}
+.glass{background:linear-gradient(135deg,#ffffff24,#ffffff0a 50%,#ffffff1a);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff40,0 18px 50px #00150f55;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+main{max-width:600px;margin:auto;padding:0 22px}
+section{padding:56px 0;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:28px;font-weight:700}
+.brand img{width:34px;height:34px;border-radius:10px}
+h1{font-size:clamp(2.5rem,11vw,4.2rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:16px}
+h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.025em;margin-bottom:24px}
+p{color:#bfdcd3}
+.btn{display:inline-block;margin:28px 0 12px;padding:15px 40px;border-radius:99px;font-weight:700;color:#042f2e;background:linear-gradient(#fde28a,#fbbf24);box-shadow:inset 0 1px 0 #fff9,0 10px 30px #fbbf2440;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.95)}
+a:focus-visible,button:focus-visible{outline:3px solid #fde28a;outline-offset:3px}
+small{display:block;color:#93bdb1;font-size:.85rem}
+.phone{width:min(268px,72vw);margin:0 auto;padding:7px;border-radius:40px}
+.screens{display:grid;border-radius:33px;overflow:hidden}
+.screens img{grid-area:1/1;width:100%;display:block;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.screens img.on{opacity:1;transform:none}
+.tabs{position:relative;display:flex;margin:24px auto 0;max-width:400px;padding:6px;border-radius:99px;touch-action:pan-y;user-select:none}
+.pill{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/4);border-radius:99px;background:linear-gradient(#ffffff3d,#ffffff14);border:1px solid #ffffff59;box-shadow:inset 0 1px 0 #ffffffaa,0 4px 14px #00150f40;will-change:transform}
+.tabs button{position:relative;flex:1;height:46px;border:0;border-radius:99px;background:none;color:#ffffffb8;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.tabs button[aria-selected=true]{color:#fef3c7}
+#desc{margin:18px auto 0;max-width:34ch;min-height:5em}
+.video{padding:8px;border-radius:30px}
+video{display:block;width:100%;max-height:75vh;border-radius:23px;background:#022b28}
+ol{list-style:none;padding:8px 22px;border-radius:28px;text-align:left;counter-reset:n}
+li{counter-increment:n;display:flex;gap:14px;padding:14px 0}
+li+li{border-top:1px solid #ffffff1f}
+li:before{content:counter(n);color:#fbbf24;font-weight:700}
+footer{text-align:center;padding:24px 22px 48px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bg i{animation:none}*{transition:none!important}}
 </style></head><body>
-<header><img class="logo" src="logo-TabungKu.png" alt="Logo TabungKu">
-<h1>Nabung rapi, target tercapai</h1>
-<p>TabungKu, pencatat tabungan untuk Android.</p>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="brand"><img src="logo-TabungKu.png" alt="">TabungKu</div>
+<main>
+<section>
+<h1>Nabung rapi,<br>target tercapai.</h1>
+<p>Pencatat tabungan offline untuk Android.</p>
 <a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a>
-<div class="hero"><img class="phone" src="beranda.jpg" alt="Beranda TabungKu"></div></header>
-<main><video controls playsinline preload="metadata" src="iklan.mp4"></video>
-<section class="row" id="beranda"><div><h2>Semua terlihat di satu layar</h2><p>Total tabungan, hari beruntun, badge, progres target, serta uang masuk dan keluar bulan ini.</p></div><img class="phone" src="beranda.jpg" alt="Tampilan beranda TabungKu" loading="lazy"></section>
-<section class="row" id="target"><div><h2>Tiap impian punya target</h2><p>Tentukan nominalnya, lalu pantau persentase dan sisa yang harus dikumpulkan.</p></div><img class="phone" src="target.jpg" alt="Tampilan target TabungKu" loading="lazy"></section>
-<section class="row" id="riwayat"><div><h2>Catatan yang mudah dicari</h2><p>Saring transaksi menurut jenis, waktu, kategori, atau target.</p></div><img class="phone" src="riwayat.jpg" alt="Tampilan riwayat TabungKu" loading="lazy"></section>
-<section class="row" id="setelan"><div><h2>Atur sesukamu</h2><p>Pilih tema warna dan ukuran teks, sembunyikan saldo, aktifkan pengingat, atau kunci dengan PIN 4 digit.</p></div><img class="phone" src="setelan.jpg" alt="Tampilan setelan TabungKu" loading="lazy"></section>
+<small>Android 7.0 ke atas · Versi 4.0</small>
+</section>
+<section class="rv">
+<h2>Lihat isinya</h2>
+<div class="phone glass"><div class="screens">
+<img class="on" src="beranda.jpg" alt="Tampilan beranda TabungKu">
+<img src="target.jpg" alt="Tampilan target TabungKu">
+<img src="riwayat.jpg" alt="Tampilan riwayat TabungKu">
+<img src="setelan.jpg" alt="Tampilan setelan TabungKu">
+</div></div>
+<div class="tabs glass" role="tablist"><span class="pill" aria-hidden="true"></span>
+<button role="tab" aria-selected="true">Beranda</button><button role="tab" aria-selected="false">Target</button><button role="tab" aria-selected="false">Riwayat</button><button role="tab" aria-selected="false">Setelan</button></div>
+<p id="desc" aria-live="polite">Total tabungan, progres target, dan uang masuk serta keluar di satu layar.</p>
+</section>
+<section class="rv"><h2>Kenalan 40 detik</h2><div class="video glass"><video controls playsinline preload="metadata" poster="poster.jpg" src="iklan.mp4"></video></div></section>
+<section class="rv"><h2>Cara pasang</h2><ol class="glass"><li>Tekan Unduh APK.</li><li>Buka file yang terunduh.</li><li>Jika diminta, izinkan pemasangan dari browser.</li><li>Tekan Instal.</li></ol></section>
 </main>
-<footer><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a><p>Pencatat tabungan, bukan aplikasi bank.<br>Dibuat oleh Muhammad Aidil</p></footer>
-<nav aria-label="Menu"><a href="#beranda">Beranda</a><a href="#target">Target</a><a href="#riwayat">Riwayat</a><a href="#setelan">Setelan</a></nav>
+<footer class="rv"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a><small>Pencatat tabungan, bukan aplikasi bank.<br>Dibuat oleh Muhammad Aidil</small></footer>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// Indikator kaca geser, meniru menu bawah di aplikasi (pegas: kekakuan 360, redaman 0.72)
+const bar=document.querySelector('.tabs'),pill=bar.querySelector('.pill'),tabs=[...bar.querySelectorAll('button')],
+shots=document.querySelectorAll('.screens img'),desc=document.getElementById('desc'),
+text=[desc.textContent,'Tentukan nominal, lalu pantau persentase dan sisa yang harus dikumpulkan.','Saring transaksi menurut jenis, waktu, kategori, atau target.','Pilih tema warna, sembunyikan saldo, aktifkan pengingat, atau kunci dengan PIN.'],
+still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let pos=0,vel=0,target=0,active=0,drag=null,last=0,raf=0,swiped=false;
+const width=()=>pill.offsetWidth;
+function draw(){const s=drag?1.06:1+Math.min(Math.abs(target-pos),1)*.14;pill.style.transform=`translateX(${pos*width()}px) scale(${s},${drag?1.08:2-s>.94?2-s:.94})`}
+function step(t){const dt=Math.min((t-last)/1000,.032);last=t;
+ vel+=(360*(target-pos)-2*.72*Math.sqrt(360)*vel)*dt;pos+=vel*dt;
+ if(Math.abs(target-pos)<.001&&Math.abs(vel)<.01){pos=target;vel=0;raf=0}else raf=requestAnimationFrame(step);draw()}
+function go(i){active=target=i;
+ tabs.forEach((b,n)=>b.setAttribute('aria-selected',n==i));shots.forEach((s,n)=>s.classList.toggle('on',n==i));desc.textContent=text[i];
+ if(still){pos=i;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+tabs.forEach((b,i)=>b.onclick=()=>{if(!swiped)go(i)});
+bar.onpointerdown=e=>{swiped=false;drag={x:e.clientX,start:pos,moved:false}};
+addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)<6&&!drag.moved)return;
+ drag.moved=true;cancelAnimationFrame(raf);raf=0;vel=0;pos=target=Math.max(-.1,Math.min(3.1,drag.start+d/width()));draw()});
+const end=()=>{if(!drag)return;const m=drag.moved;drag=null;if(m){swiped=true;go(Math.max(0,Math.min(3,Math.round(pos))))}else draw()};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+addEventListener('resize',draw);
+</script>
 </body></html>
