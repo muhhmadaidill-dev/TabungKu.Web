@@ -1,101 +1,43 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TabungKu, pencatat tabungan untuk Android</title>
-<meta name="description" content="Aplikasi Android pencatat tabungan offline. Unduh APK TabungKu.">
-<meta name="theme-color" content="#042f2e">
+<meta name="theme-color" content="#071b17">
+<title>TabungKu — Atur tabungan, capai tujuan</title>
+<meta name="description" content="TabungKu adalah aplikasi pencatat tabungan offline untuk Android. Unduh APK gratis dan mulai atur target tabunganmu.">
 <link rel="icon" href="logo-TabungKu.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f2fbf7;background:#042f2e;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(#042f2e,#065f46 60%,#0f766e)}
-.bg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
-.bg i:first-child{background:radial-gradient(closest-side,#fbbf2450,#fbbf2400);top:-40vmax;right:-45vmax}
-.bg i:last-child{background:radial-gradient(closest-side,#34d39948,#34d39900);bottom:-40vmax;left:-45vmax;animation-delay:-9s}
-@keyframes drift{to{transform:translate3d(-6vmax,8vmax,0) scale(1.12)}}
-.glass{background:linear-gradient(135deg,#ffffff24,#ffffff0a 50%,#ffffff1a);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff40,0 18px 50px #00150f55;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
-main{max-width:600px;margin:auto;padding:0 22px}
-section{padding:56px 0;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:28px;font-weight:700}
-.brand img{width:34px;height:34px;border-radius:10px}
-h1{font-size:clamp(2.5rem,11vw,4.2rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:16px}
-h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.025em;margin-bottom:24px}
-p{color:#bfdcd3}
-.btn{display:inline-block;margin:28px 0 12px;padding:15px 40px;border-radius:99px;font-weight:700;color:#042f2e;background:linear-gradient(#fde28a,#fbbf24);box-shadow:inset 0 1px 0 #fff9,0 10px 30px #fbbf2440;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.95)}
-a:focus-visible,button:focus-visible{outline:3px solid #fde28a;outline-offset:3px}
-small{display:block;color:#93bdb1;font-size:.85rem}
-.phone{width:min(268px,72vw);margin:0 auto;padding:7px;border-radius:40px}
-.screens{display:grid;border-radius:33px;overflow:hidden}
-.screens img{grid-area:1/1;width:100%;display:block;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.screens img.on{opacity:1;transform:none}
-.tabs{position:relative;display:flex;margin:24px auto 0;max-width:400px;padding:6px;border-radius:99px;touch-action:pan-y;user-select:none}
-.pill{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/4);border-radius:99px;background:linear-gradient(#ffffff3d,#ffffff14);border:1px solid #ffffff59;box-shadow:inset 0 1px 0 #ffffffaa,0 4px 14px #00150f40;will-change:transform}
-.tabs button{position:relative;flex:1;height:46px;border:0;border-radius:99px;background:none;color:#ffffffb8;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
-.tabs button[aria-selected=true]{color:#fef3c7}
-#desc{margin:18px auto 0;max-width:34ch;min-height:5em}
-.video{padding:8px;border-radius:30px}
-video{display:block;width:100%;max-height:75vh;border-radius:23px;background:#022b28}
-ol{list-style:none;padding:8px 22px;border-radius:28px;text-align:left;counter-reset:n}
-li{counter-increment:n;display:flex;gap:14px;padding:14px 0}
-li+li{border-top:1px solid #ffffff1f}
-li:before{content:counter(n);color:#fbbf24;font-weight:700}
-footer{text-align:center;padding:24px 22px 48px}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bg i{animation:none}*{transition:none!important}}
-</style></head><body>
-<div class="bg" aria-hidden="true"><i></i><i></i></div>
-<div class="brand"><img src="logo-TabungKu.png" alt="">TabungKu</div>
+:root{color-scheme:dark;--bg:#071b17;--panel:#102923;--panel2:#15352c;--text:#f3faf6;--muted:#a6beb3;--green:#5ee0a0;--lime:#c7f36b;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.15rem;letter-spacing:-.03em}.brand img{width:39px;height:39px;border-radius:12px}.nav{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.93rem}.nav a:hover{color:var(--green)}.nav .nav-cta{padding:10px 17px;border-radius:99px;background:var(--green);color:#06251a;font-weight:800}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:82px 0 76px;min-height:570px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #5ee0a044;border-radius:99px;color:var(--green);font-size:.8rem;font-weight:700;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}h1 span{color:var(--green)}.lead{max-width:520px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 16px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;background:var(--green);color:#06251a;font-weight:850;box-shadow:0 12px 35px #5ee0a022;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:#ffffff0b;color:var(--text);border:1px solid var(--line);box-shadow:none}.hint{color:#829e91;font-size:.83rem}.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:390px}.glow{position:absolute;width:330px;height:330px;border-radius:50%;background:#37d99522;filter:blur(55px)}.phone{position:relative;width:min(270px,75%);padding:8px;border-radius:36px;background:linear-gradient(145deg,#ffffff45,#ffffff09);border:1px solid #ffffff36;box-shadow:0 35px 90px #0008;transform:rotate(3deg)}.phone img{display:block;width:100%;border-radius:29px}.float-card{position:absolute;right:0;bottom:36px;background:#17372e;border:1px solid #ffffff22;border-radius:17px;padding:14px 18px;box-shadow:0 18px 40px #0005}.float-card small{display:block;color:var(--muted)}.float-card strong{font-size:1.25rem;color:var(--lime)}
+.trust{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}.trust span:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+section.content{padding:70px 0;border-top:1px solid var(--line)}.section-head{text-align:center;max-width:650px;margin:0 auto 36px}.kicker{color:var(--green);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em;margin:10px 0 12px}.section-head p,.muted{color:var(--muted)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#5ee0a018;color:var(--green);font-size:1.25rem}.feature h3{margin:15px 0 5px;font-size:1.08rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.shot{padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.shot img{width:100%;display:block;border-radius:12px}.shot p{text-align:center;margin:10px 0 3px;color:var(--muted);font-size:.88rem}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(120deg,#12382b,#102923);border:1px solid #5ee0a033;border-radius:26px;padding:32px}.steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:13px;padding:10px 0;color:var(--muted)}.steps li:before{content:counter(s);flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#5ee0a020;color:var(--green);font-weight:800}
+footer{padding:30px 0 45px;color:#829e91;font-size:.86rem;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:58px 0 50px;gap:12px}.visual{min-height:330px}.float-card{right:2%;bottom:20px}.features{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.install{grid-template-columns:1fr;padding:24px}.trust{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="">TabungKu</a><nav class="nav" aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="iklan.html">Video</a><a class="nav-cta" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK ↗</a></nav></header>
 <main>
-<section>
-<h1>Nabung rapi,<br>target tercapai.</h1>
-<p>Pencatat tabungan offline untuk Android.</p>
-<a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a>
-<small>Android 7.0 ke atas · Versi 4.0</small>
-</section>
-<section class="rv">
-<h2>Lihat isinya</h2>
-<div class="phone glass"><div class="screens">
-<img class="on" src="beranda.jpg" alt="Tampilan beranda TabungKu">
-<img src="target.jpg" alt="Tampilan target TabungKu">
-<img src="riwayat.jpg" alt="Tampilan riwayat TabungKu">
-<img src="setelan.jpg" alt="Tampilan setelan TabungKu">
-</div></div>
-<div class="tabs glass" role="tablist"><span class="pill" aria-hidden="true"></span>
-<button role="tab" aria-selected="true">Beranda</button><button role="tab" aria-selected="false">Target</button><button role="tab" aria-selected="false">Riwayat</button><button role="tab" aria-selected="false">Setelan</button></div>
-<p id="desc" aria-live="polite">Total tabungan, progres target, dan uang masuk serta keluar di satu layar.</p>
-</section>
-<section class="rv"><h2>Kenalan 40 detik</h2><div class="video glass"><video controls playsinline preload="metadata" poster="poster.jpg" src="iklan.mp4"></video></div></section>
-<section class="rv"><h2>Cara pasang</h2><ol class="glass"><li>Tekan Unduh APK.</li><li>Buka file yang terunduh.</li><li>Jika diminta, izinkan pemasangan dari browser.</li><li>Tekan Instal.</li></ol></section>
+<div class="wrap hero">
+<div><div class="eyebrow"><span class="dot"></span> APLIKASI ANDROID · OFFLINE</div><h1>Nabung lebih <span>terarah.</span></h1><p class="lead">Catat uang masuk dan keluar, susun target, lalu pantau progres tabungan dalam satu aplikasi yang praktis.</p><div class="actions"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">↓ Unduh TabungKu</a><a class="btn secondary" href="iklan.html">▶ Lihat video aplikasi</a></div><p class="hint">Android 7.0 ke atas · Versi 4.0 · Bisa digunakan offline</p><div class="trust"><span>Data tersimpan di perangkat</span><span>Tanpa perlu akun</span></div></div>
+<div class="visual"><div class="glow"></div><div class="phone"><img src="beranda.jpg" alt="Tampilan beranda aplikasi TabungKu" fetchpriority="high" decoding="async" width="270"></div><div class="float-card"><small>Atur targetmu</small><strong>Selangkah demi selangkah.</strong></div></div>
+</div>
+<section class="content" id="fitur"><div class="wrap"><div class="section-head"><div class="kicker">Lebih teratur setiap hari</div><h2>Semua catatan tabungan dalam genggaman.</h2><p>Fitur penting untuk membantu kamu memahami dan mengelola progres menabung.</p></div><div class="features">
+<article class="feature"><div class="ico">▤</div><h3>Catatan transaksi</h3><p>Catat pemasukan dan pengeluaran, lalu telusuri riwayat dengan lebih mudah.</p></article>
+<article class="feature"><div class="ico">◎</div><h3>Target tabungan</h3><p>Tentukan nominal tujuan dan pantau progres yang sudah terkumpul.</p></article>
+<article class="feature"><div class="ico">▥</div><h3>Laporan keuangan</h3><p>Lihat ringkasan dan grafik untuk memahami perkembangan tabungan.</p></article>
+<article class="feature"><div class="ico">◷</div><h3>Pengingat</h3><p>Bantu jaga kebiasaan menabung dengan pengingat yang bisa diatur.</p></article>
+<article class="feature"><div class="ico">⌑</div><h3>Privasi perangkat</h3><p>Dirancang offline dengan penyimpanan data lokal di perangkat.</p></article>
+<article class="feature"><div class="ico">⇧</div><h3>Cadangkan data</h3><p>Fitur pencadangan dan pemulihan membantu menjaga catatanmu.</p></article>
+</div></div></section>
+<section class="content" id="tampilan"><div class="wrap"><div class="section-head"><div class="kicker">Lihat lebih dekat</div><h2>Antarmuka yang mudah dipahami.</h2><p>Kenali beberapa bagian aplikasi sebelum memasangnya.</p></div><div class="shots"><div class="shot"><img src="beranda.jpg" alt="Layar beranda"><p>Beranda</p></div><div class="shot"><img src="target.jpg" alt="Layar target" loading="lazy" decoding="async"><p>Target</p></div><div class="shot"><img src="riwayat.jpg" alt="Layar riwayat" loading="lazy" decoding="async"><p>Riwayat</p></div><div class="shot"><img src="setelan.jpg" alt="Layar setelan" loading="lazy" decoding="async"><p>Setelan</p></div></div></div></section>
+<section class="content"><div class="wrap install"><div><div class="kicker">Mulai dalam beberapa langkah</div><h2>Pasang TabungKu.</h2><p class="muted">Unduh file APK dari rilis resmi, lalu ikuti petunjuk pemasangan Android.</p><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">↓ Unduh APK</a></div><ol class="steps"><li>Tekan tombol Unduh APK.</li><li>Buka file APK yang selesai diunduh.</li><li>Ikuti konfirmasi Android untuk memasang aplikasi.</li><li>Buka TabungKu dan mulai catat tabungan.</li></ol></div></section>
 </main>
-<footer class="rv"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a><small>Pencatat tabungan, bukan aplikasi bank.<br>Dibuat oleh Muhammad Aidil</small></footer>
-<script>
-document.documentElement.classList.add('js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-
-// Indikator kaca geser, meniru menu bawah di aplikasi (pegas: kekakuan 360, redaman 0.72)
-const bar=document.querySelector('.tabs'),pill=bar.querySelector('.pill'),tabs=[...bar.querySelectorAll('button')],
-shots=document.querySelectorAll('.screens img'),desc=document.getElementById('desc'),
-text=[desc.textContent,'Tentukan nominal, lalu pantau persentase dan sisa yang harus dikumpulkan.','Saring transaksi menurut jenis, waktu, kategori, atau target.','Pilih tema warna, sembunyikan saldo, aktifkan pengingat, atau kunci dengan PIN.'],
-still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let pos=0,vel=0,target=0,active=0,drag=null,last=0,raf=0,swiped=false;
-const width=()=>pill.offsetWidth;
-function draw(){const s=drag?1.06:1+Math.min(Math.abs(target-pos),1)*.14;pill.style.transform=`translateX(${pos*width()}px) scale(${s},${drag?1.08:2-s>.94?2-s:.94})`}
-function step(t){const dt=Math.min((t-last)/1000,.032);last=t;
- vel+=(360*(target-pos)-2*.72*Math.sqrt(360)*vel)*dt;pos+=vel*dt;
- if(Math.abs(target-pos)<.001&&Math.abs(vel)<.01){pos=target;vel=0;raf=0}else raf=requestAnimationFrame(step);draw()}
-function go(i){active=target=i;
- tabs.forEach((b,n)=>b.setAttribute('aria-selected',n==i));shots.forEach((s,n)=>s.classList.toggle('on',n==i));desc.textContent=text[i];
- if(still){pos=i;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
-tabs.forEach((b,i)=>b.onclick=()=>{if(!swiped)go(i)});
-bar.onpointerdown=e=>{swiped=false;drag={x:e.clientX,start:pos,moved:false}};
-addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)<6&&!drag.moved)return;
- drag.moved=true;cancelAnimationFrame(raf);raf=0;vel=0;pos=target=Math.max(-.1,Math.min(3.1,drag.start+d/width()));draw()});
-const end=()=>{if(!drag)return;const m=drag.moved;drag=null;if(m){swiped=true;go(Math.max(0,Math.min(3,Math.round(pos))))}else draw()};
-addEventListener('pointerup',end);addEventListener('pointercancel',end);
-addEventListener('resize',draw);
-</script>
+<footer><div class="wrap foot"><span>© TabungKu · Dibuat oleh Muhammad Aidil</span><span><a href="iklan.html">Video aplikasi</a> · Pencatat tabungan, bukan aplikasi bank.</span></div></footer>
 </body></html>
