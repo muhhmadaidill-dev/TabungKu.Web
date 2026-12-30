@@ -8,20 +8,27 @@
 <meta name="description" content="TabungKu adalah aplikasi Android untuk mencatat tabungan secara offline. Unduh APK gratis.">
 <link rel="icon" href="logo-TabungKu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="" width="36" height="36">TabungKu</a><nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="iklan.html">Video</a><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div>
-<h1>Tahu persis tabunganmu sudah sampai mana.</h1>
-<p>Catat uang yang kamu simpan atau ambil, pasang target, dan lihat sisa yang harus dikumpulkan.</p>
+<div class="judul">
+<h1>Kapan targetmu tercapai?</h1>
+<p>Isi angkanya dan lihat jawabannya. Setelah itu catat setiap setoran di TabungKu supaya sisanya selalu kelihatan.</p>
 <div class="aksi"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu gratis</a><a class="teks-link" href="iklan.html">Tonton videonya</a></div>
 <p class="info">Versi 4.5 untuk Android 7.0 ke atas. Bisa dipakai offline, tanpa akun.</p>
 </div>
-<div class="hp"><img src="beranda.jpg" alt="Beranda TabungKu dengan total tabungan dan progres target" width="540" height="1152" fetchpriority="high"></div>
+<form class="hitung" id="hitung" onsubmit="return false">
+<div class="cincin" id="cincin" aria-hidden="true"><div><strong id="persen">26%</strong><span>terkumpul</span></div></div>
+<p class="hasil" aria-live="polite"><strong id="lama">30 minggu lagi</strong><span id="rinci">Kurang Rp5.900.000</span></p>
+<label class="penuh">Harga target<span class="rp">Rp<input id="target" inputmode="numeric" value="8.000.000" autocomplete="off"></span></label>
+<label>Sudah punya<span class="rp">Rp<input id="punya" inputmode="numeric" value="2.100.000" autocomplete="off"></span></label>
+<label>Setoran<span class="rp">Rp<input id="setor" inputmode="numeric" value="200.000" autocomplete="off"></span></label>
+<fieldset class="penuh"><legend>Nabung setiap</legend><label><input type="radio" name="jeda" value="hari">Hari</label><label><input type="radio" name="jeda" value="minggu" checked>Minggu</label><label><input type="radio" name="jeda" value="bulan">Bulan</label></fieldset>
+</form>
 </div></div>
 <section id="fitur"><div class="wrap fitur">
 <div><h2>Yang bisa kamu lakukan</h2><p class="redup">Dari mencatat setoran harian sampai menyimpan cadangan.</p></div>
@@ -49,5 +56,6 @@
 </div></section>
 </main>
 <footer><div class="wrap"><p>TabungKu dibuat oleh Muhammad Aidil. Ini aplikasi pencatat tabungan, bukan bank.</p></div></footer>
+<script src="hitung.js"></script>
 </body>
 </html>
