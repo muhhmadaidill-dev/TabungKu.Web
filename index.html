@@ -3,41 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b17">
-<title>TabungKu — Atur tabungan, capai tujuan</title>
-<meta name="description" content="TabungKu adalah aplikasi pencatat tabungan offline untuk Android. Unduh APK gratis dan mulai atur target tabunganmu.">
+<meta name="theme-color" content="#053b33">
+<title>TabungKu: catat tabungan dan kejar target</title>
+<meta name="description" content="TabungKu adalah aplikasi Android untuk mencatat tabungan secara offline. Unduh APK gratis.">
 <link rel="icon" href="logo-TabungKu.png">
-<style>
-:root{color-scheme:dark;--bg:#071b17;--panel:#102923;--panel2:#15352c;--text:#f3faf6;--muted:#a6beb3;--green:#5ee0a0;--lime:#c7f36b;--line:#ffffff18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.15rem;letter-spacing:-.03em}.brand img{width:39px;height:39px;border-radius:12px}.nav{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.93rem}.nav a:hover{color:var(--green)}.nav .nav-cta{padding:10px 17px;border-radius:99px;background:var(--green);color:#06251a;font-weight:800}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:82px 0 76px;min-height:570px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #5ee0a044;border-radius:99px;color:var(--green);font-size:.8rem;font-weight:700;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}h1 span{color:var(--green)}.lead{max-width:520px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 16px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;background:var(--green);color:#06251a;font-weight:850;box-shadow:0 12px 35px #5ee0a022;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:#ffffff0b;color:var(--text);border:1px solid var(--line);box-shadow:none}.hint{color:#829e91;font-size:.83rem}.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:390px}.glow{position:absolute;width:330px;height:330px;border-radius:50%;background:#37d99522;filter:blur(55px)}.phone{position:relative;width:min(270px,75%);padding:8px;border-radius:36px;background:linear-gradient(145deg,#ffffff45,#ffffff09);border:1px solid #ffffff36;box-shadow:0 35px 90px #0008;transform:rotate(3deg)}.phone img{display:block;width:100%;border-radius:29px}.float-card{position:absolute;right:0;bottom:36px;background:#17372e;border:1px solid #ffffff22;border-radius:17px;padding:14px 18px;box-shadow:0 18px 40px #0005}.float-card small{display:block;color:var(--muted)}.float-card strong{font-size:1.25rem;color:var(--lime)}
-.trust{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}.trust span:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
-section.content{padding:70px 0;border-top:1px solid var(--line)}.section-head{text-align:center;max-width:650px;margin:0 auto 36px}.kicker{color:var(--green);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em;margin:10px 0 12px}.section-head p,.muted{color:var(--muted)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#5ee0a018;color:var(--green);font-size:1.25rem}.feature h3{margin:15px 0 5px;font-size:1.08rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.shot{padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.shot img{width:100%;display:block;border-radius:12px}.shot p{text-align:center;margin:10px 0 3px;color:var(--muted);font-size:.88rem}
-.install{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(120deg,#12382b,#102923);border:1px solid #5ee0a033;border-radius:26px;padding:32px}.steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:13px;padding:10px 0;color:var(--muted)}.steps li:before{content:counter(s);flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#5ee0a020;color:var(--green);font-weight:800}
-footer{padding:30px 0 45px;color:#829e91;font-size:.86rem;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-@media(max-width:760px){.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:58px 0 50px;gap:12px}.visual{min-height:330px}.float-card{right:2%;bottom:20px}.features{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.install{grid-template-columns:1fr;padding:24px}.trust{gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="">TabungKu</a><nav class="nav" aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="iklan.html">Video</a><a class="nav-cta" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK ↗</a></nav></header>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="" width="36" height="36">TabungKu</a><nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="iklan.html">Video</a><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></nav></div></header>
 <main>
-<div class="wrap hero">
-<div><div class="eyebrow"><span class="dot"></span> APLIKASI ANDROID · OFFLINE</div><h1>Nabung lebih <span>terarah.</span></h1><p class="lead">Catat uang masuk dan keluar, susun target, lalu pantau progres tabungan dalam satu aplikasi yang praktis.</p><div class="actions"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">↓ Unduh TabungKu</a><a class="btn secondary" href="iklan.html">▶ Lihat video aplikasi</a></div><p class="hint">Android 7.0 ke atas · Versi 4.0 · Bisa digunakan offline</p><div class="trust"><span>Data tersimpan di perangkat</span><span>Tanpa perlu akun</span></div></div>
-<div class="visual"><div class="glow"></div><div class="phone"><img src="beranda.jpg" alt="Tampilan beranda aplikasi TabungKu" fetchpriority="high" decoding="async" width="270"></div><div class="float-card"><small>Atur targetmu</small><strong>Selangkah demi selangkah.</strong></div></div>
+<div class="hero"><div class="wrap">
+<div>
+<h1>Tahu persis tabunganmu sudah sampai mana.</h1>
+<p>Catat uang yang kamu simpan atau ambil, pasang target, dan lihat sisa yang harus dikumpulkan.</p>
+<div class="aksi"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu gratis</a><a class="teks-link" href="iklan.html">Tonton videonya</a></div>
+<p class="info">Versi 4.0 untuk Android 7.0 ke atas. Bisa dipakai offline, tanpa akun.</p>
 </div>
-<section class="content" id="fitur"><div class="wrap"><div class="section-head"><div class="kicker">Lebih teratur setiap hari</div><h2>Semua catatan tabungan dalam genggaman.</h2><p>Fitur penting untuk membantu kamu memahami dan mengelola progres menabung.</p></div><div class="features">
-<article class="feature"><div class="ico">▤</div><h3>Catatan transaksi</h3><p>Catat pemasukan dan pengeluaran, lalu telusuri riwayat dengan lebih mudah.</p></article>
-<article class="feature"><div class="ico">◎</div><h3>Target tabungan</h3><p>Tentukan nominal tujuan dan pantau progres yang sudah terkumpul.</p></article>
-<article class="feature"><div class="ico">▥</div><h3>Laporan keuangan</h3><p>Lihat ringkasan dan grafik untuk memahami perkembangan tabungan.</p></article>
-<article class="feature"><div class="ico">◷</div><h3>Pengingat</h3><p>Bantu jaga kebiasaan menabung dengan pengingat yang bisa diatur.</p></article>
-<article class="feature"><div class="ico">⌑</div><h3>Privasi perangkat</h3><p>Dirancang offline dengan penyimpanan data lokal di perangkat.</p></article>
-<article class="feature"><div class="ico">⇧</div><h3>Cadangkan data</h3><p>Fitur pencadangan dan pemulihan membantu menjaga catatanmu.</p></article>
-</div></div></section>
-<section class="content" id="tampilan"><div class="wrap"><div class="section-head"><div class="kicker">Lihat lebih dekat</div><h2>Antarmuka yang mudah dipahami.</h2><p>Kenali beberapa bagian aplikasi sebelum memasangnya.</p></div><div class="shots"><div class="shot"><img src="beranda.jpg" alt="Layar beranda"><p>Beranda</p></div><div class="shot"><img src="target.jpg" alt="Layar target" loading="lazy" decoding="async"><p>Target</p></div><div class="shot"><img src="riwayat.jpg" alt="Layar riwayat" loading="lazy" decoding="async"><p>Riwayat</p></div><div class="shot"><img src="setelan.jpg" alt="Layar setelan" loading="lazy" decoding="async"><p>Setelan</p></div></div></div></section>
-<section class="content"><div class="wrap install"><div><div class="kicker">Mulai dalam beberapa langkah</div><h2>Pasang TabungKu.</h2><p class="muted">Unduh file APK dari rilis resmi, lalu ikuti petunjuk pemasangan Android.</p><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">↓ Unduh APK</a></div><ol class="steps"><li>Tekan tombol Unduh APK.</li><li>Buka file APK yang selesai diunduh.</li><li>Ikuti konfirmasi Android untuk memasang aplikasi.</li><li>Buka TabungKu dan mulai catat tabungan.</li></ol></div></section>
+<div class="hp"><img src="beranda.jpg" alt="Beranda TabungKu dengan total tabungan dan progres target" width="540" height="1152" fetchpriority="high"></div>
+</div></div>
+<section id="fitur"><div class="wrap fitur">
+<div><h2>Yang bisa kamu lakukan</h2><p class="redup">Dari mencatat setoran harian sampai menyimpan cadangan.</p></div>
+<ul class="daftar">
+<li><h3>Catatan transaksi</h3><p>Catat uang masuk dan keluar, lalu cek lagi di riwayat.</p></li>
+<li><h3>Target tabungan</h3><p>Pasang nominal yang dituju dan lihat sudah terkumpul berapa.</p></li>
+<li><h3>Laporan keuangan</h3><p>Ringkasan dan grafik menunjukkan naik turunnya tabunganmu.</p></li>
+<li><h3>Pengingat</h3><p>Atur pengingat supaya tidak lupa menabung.</p></li>
+<li><h3>Data di HP sendiri</h3><p>Catatan disimpan di perangkatmu dan bisa dibuka tanpa internet.</p></li>
+<li><h3>Cadangan data</h3><p>Cadangkan catatanmu dan pulihkan saat perlu.</p></li>
+</ul>
+</div></section>
+<section id="tampilan" class="layar"><div class="wrap">
+<h2>Lihat dulu isinya</h2>
+<div class="galeri" tabindex="0" role="region" aria-label="Tangkapan layar aplikasi">
+<figure><img src="beranda.jpg" alt="Layar beranda TabungKu" width="540" height="1152" loading="lazy"><figcaption>Beranda</figcaption></figure>
+<figure><img src="target.jpg" alt="Layar target TabungKu" width="540" height="1152" loading="lazy"><figcaption>Target</figcaption></figure>
+<figure><img src="riwayat.jpg" alt="Layar riwayat TabungKu" width="540" height="1152" loading="lazy"><figcaption>Riwayat</figcaption></figure>
+<figure><img src="setelan.jpg" alt="Layar setelan TabungKu" width="540" height="1152" loading="lazy"><figcaption>Setelan</figcaption></figure>
+</div>
+</div></section>
+<section><div class="wrap pasang">
+<div><h2>Cara pasang</h2><p class="redup">File APK diambil langsung dari halaman rilis TabungKu di GitHub.</p><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></div>
+<ol class="langkah"><li>Tekan tombol Unduh APK.</li><li>Buka file yang sudah diunduh.</li><li>Setujui pemasangan saat Android bertanya.</li><li>Buka TabungKu dan catat setoran pertamamu.</li></ol>
+</div></section>
 </main>
-<footer><div class="wrap foot"><span>© TabungKu · Dibuat oleh Muhammad Aidil</span><span><a href="iklan.html">Video aplikasi</a> · Pencatat tabungan, bukan aplikasi bank.</span></div></footer>
-</body></html>
+<footer><div class="wrap"><p>TabungKu dibuat oleh Muhammad Aidil. Ini aplikasi pencatat tabungan, bukan bank.</p></div></footer>
+</body>
+</html>
