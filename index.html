@@ -6,48 +6,53 @@
 <meta name="theme-color" content="#053b33">
 <title>TabungKu: catat tabungan dan kejar target</title>
 <meta name="description" content="TabungKu adalah aplikasi Android untuk mencatat tabungan secara offline. Unduh APK gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TabungKu: catat tabungan dan kejar target">
+<meta property="og:description" content="Aplikasi Android pencatat tabungan, bisa dipakai offline. Unduh APK gratis.">
+<meta property="og:url" content="https://muhhmadaidill-dev.github.io/TabungKu.Web/">
+<meta property="og:image" content="https://muhhmadaidill-dev.github.io/TabungKu.Web/pratinjau.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-TabungKu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="" width="36" height="36">TabungKu</a><nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="iklan.html">Video</a><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></nav></div></header>
+<header><div class="bar"><a class="brand" href="index.html"><img src="logo-TabungKu.png" alt="" width="32" height="32">TabungKu</a><nav aria-label="Navigasi utama"><a href="#simulator">Simulator</a><a href="#fitur">Fitur</a><a href="iklan.html">Video</a><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div>
-<h1>Tahu persis tabunganmu sudah sampai mana.</h1>
-<p>Catat uang yang kamu simpan atau ambil, pasang target, dan lihat sisa yang harus dikumpulkan.</p>
-<div class="aksi"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu gratis</a><a class="teks-link" href="iklan.html">Tonton videonya</a></div>
-<p class="info">Versi 4.5 untuk Android 7.0 ke atas. Bisa dipakai offline, tanpa akun.</p>
-</div>
-<div class="hp"><img src="beranda.jpg" alt="Beranda TabungKu dengan total tabungan dan progres target" width="540" height="1152" fetchpriority="high"></div>
+<p class="pil">Versi 4.5 · Android 7.0 ke atas</p>
+<h1>Tahu persis tabunganmu <em>sudah sampai mana.</em></h1>
+<p class="lead">Catat uang yang kamu simpan atau ambil, pasang target, dan lihat sisanya. Bisa offline, tanpa akun.</p>
+<div class="aksi"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh gratis</a><a class="btn garis" href="iklan.html">Tonton video</a></div>
+<div class="tumpuk"><div class="hp kiri"><img src="target.jpg" alt="Layar target TabungKu" width="540" height="1156" loading=lazy></div><div class="hp tengah"><img src="beranda.jpg" alt="Beranda TabungKu dengan total tabungan" width="540" height="1156"></div><div class="hp kanan"><img src="riwayat.jpg" alt="Layar riwayat TabungKu" width="540" height="1156" loading=lazy></div></div>
 </div></div>
-<section id="fitur"><div class="wrap fitur">
-<div><h2>Yang bisa kamu lakukan</h2><p class="redup">Dari mencatat setoran harian sampai menyimpan cadangan.</p></div>
-<ul class="daftar">
-<li><h3>Catatan transaksi</h3><p>Catat uang masuk dan keluar, lalu cek lagi di riwayat.</p></li>
-<li><h3>Target tabungan</h3><p>Pasang nominal yang dituju dan lihat sudah terkumpul berapa.</p></li>
-<li><h3>Laporan keuangan</h3><p>Ringkasan dan grafik menunjukkan naik turunnya tabunganmu.</p></li>
-<li><h3>Pengingat</h3><p>Atur pengingat supaya tidak lupa menabung.</p></li>
-<li><h3>Data di HP sendiri</h3><p>Catatan disimpan di perangkatmu dan bisa dibuka tanpa internet.</p></li>
-<li><h3>Cadangan data</h3><p>Cadangkan catatanmu dan pulihkan saat perlu.</p></li>
-</ul>
+<section id="simulator"><div class="wrap sim">
+<div><h2>Kapan targetmu tercapai?</h2><p class="redup">Isi angkamu sendiri. Hitungan ini tidak disimpan atau dikirim ke mana pun.</p></div>
+<form class="kaca" onsubmit="return false">
+<label>Harga yang dituju (Rp)<input id="target" inputmode="numeric" value="8.000.000"></label>
+<label>Sudah terkumpul (Rp)<input id="ada" inputmode="numeric" value="2.100.000"></label>
+<label>Sanggup menabung (Rp)<span class="baris"><input id="setor" inputmode="numeric" value="20.000"><select id="tiap" aria-label="Seberapa sering"><option value="hari">per hari</option><option value="minggu">per minggu</option><option value="bulan">per bulan</option></select></span></label>
+<div class="hasil"><div class="cincin" id="cincin" aria-hidden="true"><b id="persen">26%</b></div><div aria-live="polite"><strong id="lama">295 hari lagi</strong><span id="kurang">Kurang Rp5.900.000</span></div></div>
+</form>
 </div></section>
-<section id="tampilan" class="layar"><div class="wrap">
-<h2>Lihat dulu isinya</h2>
-<div class="galeri" tabindex="0" role="region" aria-label="Tangkapan layar aplikasi">
-<figure><img src="beranda.jpg" alt="Layar beranda TabungKu" width="540" height="1152" loading="lazy"><figcaption>Beranda</figcaption></figure>
-<figure><img src="target.jpg" alt="Layar target TabungKu" width="540" height="1152" loading="lazy"><figcaption>Target</figcaption></figure>
-<figure><img src="riwayat.jpg" alt="Layar riwayat TabungKu" width="540" height="1152" loading="lazy"><figcaption>Riwayat</figcaption></figure>
-<figure><img src="setelan.jpg" alt="Layar setelan TabungKu" width="540" height="1152" loading="lazy"><figcaption>Setelan</figcaption></figure>
+<section id="fitur"><div class="wrap">
+<h2>Yang bisa kamu lakukan</h2>
+<div class="bento">
+<article class="besar"><h3>Pasang target, lihat sisanya</h3><p>Bar progres, alokasi otomatis, tantangan nabung, simulasi, dan arsip target.</p><div class="hp "><img src="target.jpg" alt="Fitur target" width="540" height="1156" loading=lazy></div></article>
+<article class="emas"><strong>7</strong><h3>badge untuk dikumpulkan</h3><p>Plus hitungan hari menabung beruntun.</p></article>
+<article><strong>PIN</strong><h3>4 digit</h3><p>Kunci aplikasi dan sembunyikan saldo.</p></article>
+<article class="besar"><h3>Kelola transaksi</h3><p>Dompet dan sumber dana, transaksi cepat dan berulang, kategori sendiri, pencarian.</p><div class="hp "><img src="riwayat.jpg" alt="Fitur transaksi" width="540" height="1156" loading=lazy></div></article>
+<article class="besar"><h3>Atur sesukamu</h3><p>Tema warna, pengingat menabung, cadangan dan laporan. Catatan tersimpan di HP-mu.</p><div class="hp "><img src="setelan.jpg" alt="Menu profil" width="540" height="1156" loading=lazy></div></article>
 </div>
 </div></section>
-<section><div class="wrap pasang">
-<div><h2>Cara pasang</h2><p class="redup">File APK diambil langsung dari halaman rilis TabungKu di GitHub.</p><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a></div>
+<section><div class="wrap">
+<h2>Pasang dalam 4 langkah</h2>
 <ol class="langkah"><li>Tekan tombol Unduh APK.</li><li>Buka file yang sudah diunduh.</li><li>Setujui pemasangan saat Android bertanya.</li><li>Buka TabungKu dan catat setoran pertamamu.</li></ol>
+<div class="tengah-aksi"><a class="btn" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh APK</a><p>File diambil langsung dari halaman rilis TabungKu di GitHub.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap"><p>TabungKu dibuat oleh Muhammad Aidil. Ini aplikasi pencatat tabungan, bukan bank.</p></div></footer>
+<script src="simulator.js"></script>
 </body>
 </html>
